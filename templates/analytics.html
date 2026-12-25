@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="min-h-[80vh] bg-gradient-to-br from-blue-50 to-blue-100 py-10 px-2 md:px-8 flex flex-col items-center justify-center">
+    <div class="w-full max-w-7xl bg-white shadow-2xl rounded-2xl p-10 md:p-16">
+        <div class="flex items-center justify-between mb-10 flex-wrap gap-4">
+            <h2 class="text-4xl font-extrabold text-blue-700 tracking-tight">Analytics for {{ form.subject }} <span class="text-2xl font-semibold text-blue-400">({{ form.faculty }})</span></h2>
+            <a href="/admin/view_feedbacks" class="inline-block bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold shadow transition text-lg">&larr; Back to All Feedbacks</a>
+        </div>
+        {% if closed %}
+            <div class="mb-8 text-center text-red-600 font-semibold text-xl">Session Closed</div>
+        {% endif %}
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-14 items-start">
+            <!-- Pie Chart -->
+            <div class="bg-blue-50 rounded-xl shadow p-8 flex flex-col items-center justify-center">
+                <h3 class="text-2xl font-bold text-blue-700 mb-6">Score Distribution</h3>
+                <canvas id="scoreChart" width="440" height="300"></canvas>
+            </div>
+            <!-- Comments -->
+            <div class="bg-blue-50 rounded-xl shadow p-8">
+                <h3 class="text-2xl font-bold text-blue-700 mb-6">Student Comments</h3>
+                {% if comments %}
+                <ul class="space-y-6">
+                    {% for c in comments %}
+                    <li class="flex items-start space-x-6 bg-white rounded-lg shadow p-6">
+                        <div class="flex-shrink-0">
+                            <div class="bg-blue-200 rounded-full h-12 w-12 flex items-center justify-center font-bold text-blue-700 text-lg">{{ c.roll[:2]|upper }}</div>
+                        </div>
+                        <div>
+                            <div class="flex items-center space-x-2 mb-2">
+                                <span class="font-semibold text-blue-700 text-lg">{{ c.roll }}</span>
+                                <span class="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-600 text-xs font-semibold">Student</span>
+                            </div>
+                            <div class="text-gray-700 text-base">{{ c.comment }}</div>
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <div class="text-gray-500 text-lg">No comments submitted.</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const ctx = document.getElementById('scoreChart').getContext('2d');
+        const scoreChart = new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: ['1', '2', '3', '4', '5'],
+                datasets: [{
+                    label: 'Scores',
+                    data: {{ score_counts|tojson }},
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.7)',
+                        'rgba(255, 205, 86, 0.7)',
+                        'rgba(54, 162, 235, 0.7)',
+                        'rgba(75, 192, 192, 0.7)',
+                        'rgba(153, 102, 255, 0.7)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                    },
+                },
+            },
+        });
+    </script>
+</div>
+{% endblock %} 

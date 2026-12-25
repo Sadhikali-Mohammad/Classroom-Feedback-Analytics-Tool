@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="min-h-[80vh] bg-gradient-to-br from-blue-50 to-blue-100 py-10 px-2 md:px-8 flex flex-col items-center justify-center">
+    <div class="w-full max-w-6xl bg-white shadow-2xl rounded-2xl p-8 md:p-12">
+        <div class="flex items-center justify-between mb-8">
+            <h2 class="text-3xl font-extrabold text-blue-700 tracking-tight">All Feedback Sessions</h2>
+            <a href="/admin/dashboard" class="inline-block bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg font-semibold shadow transition">&larr; Back to Dashboard</a>
+        </div>
+        <div class="overflow-x-auto rounded-xl shadow-lg">
+            <table class="min-w-full rounded-xl overflow-hidden">
+                <thead class="bg-gradient-to-r from-blue-200 to-blue-300 sticky top-0 z-10">
+                    <tr>
+                        <th class="py-3 px-6 text-left text-xs font-bold text-blue-900 uppercase tracking-wider">Subject</th>
+                        <th class="py-3 px-6 text-left text-xs font-bold text-blue-900 uppercase tracking-wider">Faculty</th>
+                        <th class="py-3 px-6 text-left text-xs font-bold text-blue-900 uppercase tracking-wider">Deadline</th>
+                        <th class="py-3 px-6 text-left text-xs font-bold text-blue-900 uppercase tracking-wider">Status</th>
+                        <th class="py-3 px-6 text-left text-xs font-bold text-blue-900 uppercase tracking-wider">Analytics</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-blue-50">
+                    {% for form in forms %}
+                    <tr class="transition hover:bg-blue-50">
+                        <td class="py-3 px-6 font-medium">{{ form.subject }}</td>
+                        <td class="py-3 px-6">{{ form.faculty }}</td>
+                        <td class="py-3 px-6 text-gray-500">{{ form.deadline.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td class="py-3 px-6">
+                            {% if form.status == 'Open' %}
+                                <span class="inline-block px-3 py-1 rounded-full bg-green-100 text-green-700 font-semibold text-xs">Open</span>
+                            {% else %}
+                                <span class="inline-block px-3 py-1 rounded-full bg-red-100 text-red-700 font-semibold text-xs">Closed</span>
+                            {% endif %}
+                        </td>
+                        <td class="py-3 px-6">
+                            <a href="/admin/analytics/{{ form._id }}" class="inline-block bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-semibold shadow transition">View Analytics</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %} 

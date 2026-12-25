@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="min-h-[80vh] bg-gradient-to-br from-blue-50 to-green-50 py-10 px-2 md:px-8 flex flex-col items-center justify-center">
+    <div class="w-full max-w-6xl bg-white shadow-2xl rounded-2xl p-8 md:p-12">
+        <div class="flex items-center justify-between mb-8">
+            <h2 class="text-3xl font-extrabold text-blue-700 tracking-tight">Your Submitted Feedbacks</h2>
+            <a href="/student/dashboard" class="inline-block bg-blue-600 text-white px-5 py-2 rounded-lg font-semibold shadow hover:bg-blue-700 transition">&larr; Back to Dashboard</a>
+        </div>
+        {% if feedbacks %}
+        <div class="overflow-x-auto rounded-xl shadow-lg">
+            <table class="min-w-full rounded-xl overflow-hidden">
+                <thead class="bg-gradient-to-r from-blue-200 to-green-200">
+                    <tr>
+                        <th class="py-3 px-6 text-left text-xs font-bold text-blue-900 uppercase tracking-wider">Subject</th>
+                        <th class="py-3 px-6 text-left text-xs font-bold text-blue-900 uppercase tracking-wider">Faculty</th>
+                        <th class="py-3 px-6 text-left text-xs font-bold text-blue-900 uppercase tracking-wider">Score</th>
+                        <th class="py-3 px-6 text-left text-xs font-bold text-blue-900 uppercase tracking-wider">Comment</th>
+                        <th class="py-3 px-6 text-left text-xs font-bold text-blue-900 uppercase tracking-wider">Date</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-blue-50">
+                    {% for fb in feedbacks %}
+                    <tr class="transition hover:bg-blue-50">
+                        <td class="py-3 px-6 font-medium">{{ feedback_forms[fb.form_id].subject if fb.form_id in feedback_forms else '-' }}</td>
+                        <td class="py-3 px-6">{{ feedback_forms[fb.form_id].faculty if fb.form_id in feedback_forms else '-' }}</td>
+                        <td class="py-3 px-6">
+                            <span class="inline-block px-3 py-1 rounded-full text-white font-bold
+                                {% if fb.score == 5 %}bg-green-500{% elif fb.score == 4 %}bg-green-400{% elif fb.score == 3 %}bg-yellow-400{% elif fb.score == 2 %}bg-orange-400{% else %}bg-red-500{% endif %}">
+                                {{ fb.score }}
+                            </span>
+                        </td>
+                        <td class="py-3 px-6 max-w-xs truncate" title="{{ fb.comment or '-' }}">{{ fb.comment or '-' }}</td>
+                        <td class="py-3 px-6 text-gray-500">{{ fb.timestamp.strftime('%Y-%m-%d %H:%M') if fb.timestamp else '-' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <div class="text-center text-gray-500 text-lg py-12">You have not submitted any feedback yet.</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %} 

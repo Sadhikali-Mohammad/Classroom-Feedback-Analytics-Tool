@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="min-h-[80vh] flex items-center justify-center bg-gradient-to-br from-blue-50 to-blue-100 py-10 px-2 md:px-8">
+    <div class="bg-white shadow-2xl rounded-2xl p-10 w-full max-w-3xl mx-auto">
+        <div class="flex flex-col items-center mb-6">
+            <h2 class="text-2xl md:text-3xl font-extrabold text-blue-700 text-center mb-2">Feedback for {{ form.subject }} <span class="block text-base font-semibold text-blue-400">({{ form.faculty }})</span></h2>
+        </div>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <ul class="mb-4">
+              {% for category, message in messages %}
+                <li class="text-{{ 'red' if category == 'error' else 'green' }}-600 text-sm">{{ message }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        {% endwith %}
+        <form method="post" class="space-y-8">
+            <div>
+                <label class="block mb-3 font-semibold text-blue-700">Score:</label>
+                <div class="flex space-x-4 justify-center">
+                    {% for i in range(1,6) %}
+                    <label class="flex flex-col items-center cursor-pointer">
+                        <input type="radio" name="score" value="{{ i }}" required class="sr-only peer" />
+                        <span class="w-10 h-10 flex items-center justify-center rounded-full border-2 border-blue-300 bg-blue-50 text-blue-700 font-bold text-lg peer-checked:bg-blue-600 peer-checked:text-white peer-checked:border-blue-700 transition">{{ i }}</span>
+                        <span class="mt-1 text-xs text-gray-500">{{ i }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+            <div>
+                <label class="block mb-3 font-semibold text-blue-700">Comment (optional):</label>
+                <textarea name="comment" class="w-full border border-blue-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400 transition resize-none" rows="3" placeholder="Share your thoughts..."></textarea>
+            </div>
+            <button class="w-full py-3 mt-2 rounded-xl bg-gradient-to-r from-blue-500 to-blue-700 text-white text-lg font-bold shadow-lg hover:from-blue-600 hover:to-blue-800 transition">Submit Feedback</button>
+        </form>
+        <div class="mt-6 text-center text-sm">
+            <a href="/student/dashboard" class="text-blue-600 hover:underline">&larr; Back to Dashboard</a>
+        </div>
+    </div>
+</div>
+{% endblock %} 

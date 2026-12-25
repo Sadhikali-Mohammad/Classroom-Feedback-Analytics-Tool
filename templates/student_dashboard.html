@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="flex min-h-[80vh]">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-blue-50 p-6 flex flex-col space-y-6 border-r border-blue-100 min-h-full">
+        <div class="flex flex-col items-center mb-8">
+            <div class="bg-blue-200 rounded-full h-16 w-16 flex items-center justify-center mb-2">
+                <svg class="w-8 h-8 text-blue-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.121 17.804A13.937 13.937 0 0112 15c2.5 0 4.847.655 6.879 1.804M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <div class="text-lg font-semibold text-blue-800">{{ user.roll }}</div>
+            <div class="text-xs text-gray-500">Student</div>
+        </div>
+        <nav class="flex flex-col space-y-2">
+            <a href="#" class="flex items-center px-3 py-2 rounded-lg bg-blue-600 text-white font-semibold"><svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M13 5v6h6"/></svg>Dashboard</a>
+            <button onclick="document.getElementById('profileModal').classList.remove('hidden')" class="flex items-center px-3 py-2 rounded-lg text-blue-700 hover:bg-blue-100 font-semibold focus:outline-none"><svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.121 17.804A13.937 13.937 0 0112 15c2.5 0 4.847.655 6.879 1.804M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Profile</button>
+            <a href="/student/feedbacks" class="flex items-center px-3 py-2 rounded-lg text-blue-700 hover:bg-blue-100 font-semibold"><svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-6a2 2 0 012-2h2a2 2 0 012 2v6m-6 0h6"/></svg>View Your Feedbacks</a>
+            <a href="/student/logout" class="flex items-center px-3 py-2 rounded-lg text-red-600 hover:bg-red-100 font-semibold"><svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7"/></svg>Logout</a>
+        </nav>
+    </aside>
+    <!-- Main Content -->
+    <main class="flex-1 p-8 bg-gray-50 min-h-[80vh]">
+        <h2 class="text-2xl font-bold mb-6 text-blue-700">Student Dashboard</h2>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <ul class="mb-4">
+              {% for category, message in messages %}
+                <li class="text-{{ 'red' if category == 'error' else 'green' }}-600 text-sm">{{ message }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        {% endwith %}
+        {% if forms %}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for form in forms %}
+            <div class="bg-white shadow rounded-lg p-6 flex flex-col border border-blue-100">
+                <div class="mb-2 font-semibold text-blue-800">Subject: {{ form.subject }}</div>
+                <div class="mb-2 text-blue-600">Faculty: {{ form.faculty }}</div>
+                <div class="mb-2 text-sm text-gray-500">Deadline: {{ form.deadline.strftime('%Y-%m-%d %H:%M') }}</div>
+                {% if form.submitted %}
+                    <button class="mt-4 bg-gray-400 text-white py-2 rounded cursor-not-allowed" disabled>Feedback Submitted</button>
+                {% else %}
+                    <a href="/feedback/{{ form._id }}" class="mt-4 bg-blue-600 text-white py-2 rounded text-center hover:bg-blue-700">Give Feedback</a>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+            <div class="text-center text-gray-500">No active feedback forms available.</div>
+        {% endif %}
+    </main>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-sm relative">
+            <button onclick="document.getElementById('profileModal').classList.add('hidden')" class="absolute top-3 right-3 text-gray-400 hover:text-red-500 text-2xl font-bold">&times;</button>
+            <div class="flex flex-col items-center mb-4">
+                <div class="bg-blue-200 rounded-full h-16 w-16 flex items-center justify-center mb-2">
+                    <svg class="w-8 h-8 text-blue-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.121 17.804A13.937 13.937 0 0112 15c2.5 0 4.847.655 6.879 1.804M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </div>
+                <div class="text-xl font-bold text-blue-800 mb-1">{{ user.name }}</div>
+                <div class="text-sm text-gray-500">{{ user.roll }}</div>
+            </div>
+            <div class="space-y-2">
+                <div><span class="font-semibold text-blue-700">Year:</span> {{ user.year }}</div>
+                <div><span class="font-semibold text-blue-700">Branch:</span> {{ user.branch }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

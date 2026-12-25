@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="min-h-[80vh] flex items-center justify-center bg-gradient-to-br from-blue-50 to-blue-100 py-10 px-2 md:px-8">
+    <div class="bg-white shadow-2xl rounded-2xl p-10 w-full max-w-md mx-auto">
+        <h2 class="text-3xl font-extrabold mb-6 text-blue-700 text-center tracking-tight">Student Login</h2>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <ul class="mb-4">
+              {% for category, message in messages %}
+                <li class="text-{{ 'red' if category == 'error' else 'green' }}-600 text-sm">{{ message }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        {% endwith %}
+        <form method="post" class="space-y-6">
+            <div>
+                <input name="roll" required placeholder="Roll Number" class="w-full border border-blue-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400 transition" />
+            </div>
+            <div>
+                <input name="password" type="password" required placeholder="Password" class="w-full border border-blue-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400 transition" />
+            </div>
+            <button class="w-full py-3 mt-2 rounded-xl bg-gradient-to-r from-blue-500 to-blue-700 text-white text-lg font-bold shadow-lg hover:from-blue-600 hover:to-blue-800 transition">Login</button>
+        </form>
+        <div class="mt-6 text-center text-sm">
+            New user? <a href="/student/signup" class="text-blue-600 hover:underline">Sign up</a>
+        </div>
+    </div>
+</div>
+{% endblock %} 
